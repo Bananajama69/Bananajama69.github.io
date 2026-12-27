@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BananaJama Games</title>
+<meta name="description" content="Małe studio gier: rodzinne gry 3D i przygodowe na Web, iOS i Androida. Zagraj w „Luna &amp; Figaro: Wspaniałe Przygody” i dołącz do Beta testów.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://lunaandfigaro-7ad20-default-rtdb.europe-west1.firebasedatabase.app; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0d271f">
+<link rel="canonical" href="https://bananajama69.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="grafika/ikona-180.png" sizes="180x180">
+<link rel="apple-touch-icon" href="grafika/ikona-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bananajama69.github.io/">
+<meta property="og:title" content="BananaJama Games">
+<meta property="og:description" content="Rodzinne gry 3D i przygodowe na Web, iOS i Androida.">
+<meta property="og:image" content="https://bananajama69.github.io/grafika/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="czcionki/baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styl.css">
+<script src="start.js"></script>
+</head>
+<body>
+<a class="pomin" href="#gry" data-t="pomin">Przejdź do treści</a>
+<canvas id="tlo" aria-hidden="true"></canvas>
+
+<header id="gora">
+  <a class="marka" href="#start" aria-label="BananaJama Games"><img src="grafika/banan.svg" alt="" width="44" height="44"><span>BananaJama <b>Games</b></span></a>
+  <nav aria-label="Menu" data-al="menu">
+    <a href="#gry" data-t="n_gry">Nasze gry</a>
+    <a href="#beta">Beta Lab</a>
+    <a href="#devlog" data-t="n_dev">W produkcji</a>
+  </nav>
+  <div class="jezyki" role="group" aria-label="Język / Sprache / Language">
+    <button type="button" data-j="pl" lang="pl" aria-label="Polski" aria-pressed="true">PL</button>
+    <button type="button" data-j="de" lang="de" aria-label="Deutsch" aria-pressed="false">DE</button>
+    <button type="button" data-j="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main>
+<section id="start">
+  <div class="haslo">
+    <h1 data-t="h1">Tworzymy pełne pasji gry 3D i przygodowe na Web, iOS i Androida</h1>
+    <p data-t="wstep">Jesteśmy małym studiem z wielkim sercem do zwierzaków. Nasza pierwsza gra już działa w przeglądarce.</p>
+    <div class="guziki">
+      <a class="guzik zloty" href="#gry" data-t="b_gry">Zobacz nasze gry</a>
+      <a class="guzik szklo" href="#beta" data-t="b_beta">Zostań testerem</a>
+    </div>
+  </div>
+  <div class="logo" role="img" aria-label="Logo BananaJama Games">
+    <svg viewBox="0 0 300 300" aria-hidden="true">
+      <defs>
+        <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe36b"/><stop offset="1" stop-color="#ffc62b"/></linearGradient>
+        <clipPath id="kb"><path d="M212 36C226 26 238 30 240 42L236 64C268 128 246 212 176 246C124 271 66 258 44 228C36 216 44 204 58 206C128 212 186 158 200 72Z"/></clipPath>
+      </defs>
+      <ellipse class="cien" cx="150" cy="286" rx="86" ry="9"/>
+      <g class="banan">
+        <path d="M212 36C226 26 238 30 240 42L236 64C268 128 246 212 176 246C124 271 66 258 44 228C36 216 44 204 58 206C128 212 186 158 200 72Z" fill="#fff8ea" stroke="#fff8ea" stroke-width="22" stroke-linejoin="round"/>
+        <g clip-path="url(#kb)">
+          <path d="M0 0H300V300H0Z" fill="url(#gb)"/>
+          <path d="M236 64C268 128 246 212 176 246C124 271 66 258 44 228C120 256 226 210 226 66Z" fill="#f2a81c"/>
+          <path d="M212 26H250L236 64L200 72Z" fill="#6b4a22"/><path d="M30 200L58 206L64 222L44 240Z" fill="#6b4a22"/>
+          <path d="M207 92C196 150 158 196 106 214" fill="none" stroke="#fff3b0" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+          <path class="polysk" d="M-70 0L-30 0L-90 300L-130 300Z" fill="#fff" opacity=".6"/>
+        </g>
+        <g class="oczy"><ellipse cx="178" cy="164" rx="10" ry="14" fill="#3a2a18"/><ellipse cx="216" cy="148" rx="10" ry="14" fill="#3a2a18"/><circle cx="181" cy="159" r="4" fill="#fff"/><circle cx="219" cy="143" r="4" fill="#fff"/></g>
+        <path d="M184 192C194 208 216 202 222 180Z" fill="#7d2b22" stroke="#3a2a18" stroke-width="5" stroke-linejoin="round"/><path d="M192 198C199 203 210 200 214 193C206 189 197 192 192 198Z" fill="#ff8a7a"/>
+        <ellipse cx="162" cy="186" rx="10" ry="6" fill="#ff8f5a" opacity=".7"/><ellipse cx="236" cy="162" rx="8" ry="6" fill="#ff8f5a" opacity=".7"/>
+      </g>
+      <g fill="#fff"><path class="iskra" d="M262 40l5 15 15 5-15 5-5 15-5-15-15-5 15-5z"/><path class="iskra i2" d="M52 118l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/><path class="iskra i3" d="M268 208l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></g>
+    </svg>
+    <p class="napis" aria-hidden="true">BananaJama<span>Games</span></p>
+  </div>
+</section>
+
+<section id="gry">
+  <h2 data-t="gry">Nasze gry</h2>
+  <article class="gra szyba wjazd">
+    <div class="okladka"><img src="grafika/luna-figaro.svg" width="1600" height="900" data-alt="a_okl" alt="Golden retrieverka Luna i czarno-biały kot Figaro na okładce gry"><h3 data-t="tytul">Luna &amp; Figaro: Wspaniałe Przygody</h3></div>
+    <div class="opis">
+      <div>
+      <ul class="odznaki"><li>Godot 4</li><li>WebGL</li><li data-t="cross">Cross-Platform Multiplayer <small>od v7.0, wkrótce</small></li></ul>
+      <p class="wiodacy" data-t="gra1">Golden retrieverka Luna i kot Figaro ścigają się o smaczki w kolorowych światach 3D. Wybierasz, kim grasz, a w Szafie Zwierzaków przebierasz oboje.</p>
+      <div class="guziki">
+        <a class="guzik zloty" href="https://bananajama69.github.io/luna-vs-figaro/" data-t="graj">GRAJ TERAZ (Web)</a>
+        <a class="guzik szklo" href="#beta" data-t="dolacz">DOŁĄCZ DO BETA TESTÓW</a>
+      </div>
+      </div>
+      <ul class="cechy">
+        <li><b data-t="c1">Wyścig online dla 2 graczy</b><span data-t="c1o">Każdy na swoim urządzeniu: telefon, tablet albo komputer. Wystarczy 4-cyfrowy kod pokoju. Tryb pojawi się w wersji 7.0.</span></li>
+        <li><b data-t="c2">Spokój dla rodziców</b><span data-t="c2o">Bez reklam, śledzenia i czatu. Przy zakładaniu konta nie pytamy o e-mail ani nazwisko.</span></li>
+        <li><b data-t="c3">Po polsku, niemiecku i angielsku</b><span data-t="c3o">Gra od razu w przeglądarce, bez instalowania.</span></li>
+      </ul>
+    </div>
+  </article>
+  <h3 class="swiaty-h wjazd" data-t="swiaty">4 Przygody, 17 poziomów</h3>
+  <ol class="swiaty">
+    <li class="szyba wjazd"><img src="grafika/p1.svg" alt="" width="640" height="360"><b data-t="p1">Dom i Podróże</b><span data-t="p1o">5 poziomów: od salonu po plażę</span></li>
+    <li class="szyba wjazd"><img src="grafika/p2.svg" alt="" width="640" height="360"><b data-t="p2">Zimowa Wyprawa</b><span data-t="p2o">4 poziomy: lód, stok i wioska Mikołaja</span></li>
+    <li class="szyba wjazd"><img src="grafika/p3.svg" alt="" width="640" height="360"><b data-t="p3">Tajemnicza Dżungla</b><span data-t="p3o">4 poziomy: świątynia i wodospad skarbów</span></li>
+    <li class="szyba wjazd"><img src="grafika/p4.svg" alt="" width="640" height="360"><b data-t="p4">Kosmiczna Wyprawa</b><span data-t="p4o">4 poziomy: od Księżyca po Planetę Smaczków</span></li>
+  </ol>
+</section>
+
+<section id="beta">
+  <div class="beta-tekst wjazd">
+    <h2 data-t="beta">Beta Lab: zostań testerem</h2>
+    <p class="wiodacy" data-t="beta1">Szukamy pierwszych testerów na Androida, iOS i PC. Zagraj przed premierą w Google Play i App Store i pomóż nam złapać błędy.</p>
+    <ol class="kroki">
+      <li><b data-t="k1">Zapisz się</b><span data-t="k1o">Wystarczy nick i platforma.</span></li>
+      <li><b data-t="k2">Poczekaj na zaproszenie</b><span data-t="k2o">Testy są zamknięte, więc zapraszamy małymi grupami. Do testu w Google Play potrzebny jest adres e-mail konta Google.</span></li>
+      <li><b data-t="k3">Graj i pisz, co poprawić</b><span data-t="k3o">Uwagi wyślesz prosto z gry, w oknie „Dla Rodziców”.</span></li>
+    </ol>
+  </div>
+  <form id="formularz" class="szyba wjazd" novalidate>
+    <label for="nick" data-t="f_nick">Nick testera</label>
+    <input id="nick" name="nick" type="text" maxlength="24" autocomplete="nickname" required aria-describedby="nick-u">
+    <p class="uwaga" id="nick-u" data-t="f_nicku">Pseudonim, nie prawdziwe nazwisko.</p>
+    <fieldset><legend data-t="f_plat">Platforma</legend>
+      <div class="platformy">
+        <label><input type="radio" name="platforma" value="android" id="pl-android"><span>Android</span></label>
+        <label><input type="radio" name="platforma" value="ios" id="pl-ios"><span>iOS</span></label>
+        <label><input type="radio" name="platforma" value="pc" id="pl-pc"><span>PC</span></label>
+      </div>
+    </fieldset>
+    <label for="kontakt" data-t="f_kon">Kontakt do zaproszenia (nieobowiązkowo)</label>
+    <input id="kontakt" name="kontakt" type="text" inputmode="email" maxlength="80" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="kon-u">
+    <p class="uwaga" id="kon-u" data-t="f_konu">Najlepiej e-mail. Masz mniej niż 14 lat? Podaj kontakt rodzica, za jego zgodą.</p>
+    <button class="guzik zloty" type="submit" id="wyslij" data-t="f_wys">Zapisz mnie do testów</button>
+    <p id="stan" role="status" aria-live="polite"></p>
+    <details><summary data-t="d_t">Co robimy z tymi danymi?</summary><p data-t="d_o">Nick, platformę, kontakt, język strony i datę zapisujemy w bazie Google Firebase w Belgii (region europe-west1). Widzi je tylko twórca gry i używa ich wyłącznie do zaproszeń na testy (za Twoją zgodą, art. 6 ust. 1 lit. a RODO). Usuwamy je po zakończeniu testów albo wcześniej, gdy o to poprosisz e-mailem ze stopki. Zgodę możesz wycofać w każdej chwili.</p></details>
+    <noscript><p class="uwaga">Formularz wymaga włączonej obsługi JavaScript.</p></noscript>
+  </form>
+</section>
+
+<section id="devlog">
+  <h2 data-t="dev">W produkcji</h2>
+  <div class="projekty">
+    <article class="szyba wjazd">
+      <h3 data-t="r1">Projekt #2: Tajemnicza Gra Przygodowa</h3>
+      <p class="etap" data-t="r1e">W fazie prototypu</p>
+      <div class="pasek" data-etap="2"></div>
+      <p data-t="r1o">Nowy świat, nowi bohaterowie i zagadki. Na razie budujemy klocki i sprawdzamy, co daje najwięcej frajdy.</p>
+    </article>
+    <article class="szyba wjazd">
+      <h3 data-t="r2">Kolejne światy do Luna &amp; Figaro</h3>
+      <p class="etap" data-t="r2e">Zbieramy pomysły</p>
+      <div class="pasek" data-etap="1"></div>
+      <p data-t="r2o">Dokąd Luna i Figaro pobiegną po Planecie Smaczków? Szkicujemy nowe krainy i słuchamy podpowiedzi graczy.</p>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="stopka">
+    <a class="marka" href="#start"><img src="grafika/banan.svg" alt="" width="44" height="44"><span>BananaJama <b>Games</b></span></a>
+    <a href="https://bananajama69.github.io/luna-vs-figaro/privacy.html" data-pryw data-t="s_pryw">Polityka prywatności</a>
+    <button type="button" id="mail" data-t="s_mail">Pokaż e-mail kontaktowy</button>
+    <span class="wkrotce" data-t="s_kan">Kanały TikTok &amp; YouTube — wkrótce</span>
+  </div>
+  <p data-t="prawa">© 2026 BananaJama Games — Mateusz Kloczkowski. Wszelkie prawa zastrzeżone.</p>
+</footer>
+<script src="teksty.js"></script>
+<script src="strona.js"></script>
+</body>
+</html>
