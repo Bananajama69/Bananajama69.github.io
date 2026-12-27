@@ -5,21 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BananaJama Games</title>
 <meta name="description" content="Małe studio gier: rodzinne gry 3D i przygodowe na Web, iOS i Androida. Zagraj w „Luna &amp; Figaro: Wspaniałe Przygody” i dołącz do Beta testów.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://lunaandfigaro-7ad20-default-rtdb.europe-west1.firebasedatabase.app; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src https://lunaandfigaro-7ad20-default-rtdb.europe-west1.firebasedatabase.app https://api.web3forms.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0d271f">
-<link rel="canonical" href="https://bananajama69.github.io/">
+<link rel="canonical" href="https://bananajamagames.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="grafika/ikona-180.png" sizes="180x180">
 <link rel="apple-touch-icon" href="grafika/ikona-180.png">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://bananajama69.github.io/">
+<meta property="og:url" content="https://bananajamagames.com/">
 <meta property="og:title" content="BananaJama Games">
 <meta property="og:description" content="Rodzinne gry 3D i przygodowe na Web, iOS i Androida.">
-<meta property="og:image" content="https://bananajama69.github.io/grafika/og.png">
+<meta property="og:image" content="https://bananajamagames.com/grafika/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="czcionki/baloo2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styl.css">
+<link rel="stylesheet" href="kontakt.css">
 <script src="start.js"></script>
 </head>
 <body>
@@ -32,6 +33,7 @@
     <a href="#gry" data-t="n_gry">Nasze gry</a>
     <a href="#beta">Beta Lab</a>
     <a href="#devlog" data-t="n_dev">W produkcji</a>
+    <a href="#kontakt" data-t="n_kon">Kontakt</a>
   </nav>
   <div class="jezyki" role="group" aria-label="Język / Sprache / Language">
     <button type="button" data-j="pl" lang="pl" aria-label="Polski" aria-pressed="true">PL</button>
@@ -85,7 +87,7 @@
       <ul class="odznaki"><li>Godot 4</li><li>WebGL</li><li data-t="cross">Cross-Platform Multiplayer</li></ul>
       <p class="wiodacy" data-t="gra1">Golden retrieverka Luna i kot Figaro ścigają się o smaczki w kolorowych światach 3D. Wybierasz, kim grasz, a w Szafie Zwierzaków przebierasz oboje.</p>
       <div class="guziki">
-        <a class="guzik zloty" href="https://bananajama69.github.io/luna-vs-figaro/" data-t="graj">GRAJ TERAZ (Web)</a>
+        <a class="guzik zloty" href="https://bananajamagames.com/luna-vs-figaro/" data-t="graj">GRAJ TERAZ (Web)</a>
         <a class="guzik szklo" href="#beta" data-t="dolacz">DOŁĄCZ DO BETA TESTÓW</a>
       </div>
       </div>
@@ -131,7 +133,7 @@
     <p class="uwaga" id="kon-u" data-t="f_konu">Najlepiej e-mail. Masz mniej niż 14 lat? Podaj kontakt rodzica, za jego zgodą.</p>
     <button class="guzik zloty" type="submit" id="wyslij" data-t="f_wys">Zapisz mnie do testów</button>
     <p id="stan" role="status" aria-live="polite"></p>
-    <details><summary data-t="d_t">Co robimy z tymi danymi?</summary><p data-t="d_o">Nick, platformę, kontakt, język strony i datę zapisujemy w bazie Google Firebase w Belgii (region europe-west1). Widzi je tylko twórca gry i używa ich wyłącznie do zaproszeń na testy (za Twoją zgodą, art. 6 ust. 1 lit. a RODO). Usuwamy je po zakończeniu testów albo wcześniej, gdy o to poprosisz e-mailem ze stopki. Zgodę możesz wycofać w każdej chwili.</p></details>
+    <details><summary data-t="d_t">Co robimy z tymi danymi?</summary><p data-t="d_o">Nick, platformę, kontakt, język strony i datę zapisujemy w bazie Google Firebase w Belgii (region europe-west1). Widzi je tylko twórca gry i używa ich wyłącznie do zaproszeń na testy (za Twoją zgodą, art. 6 ust. 1 lit. a RODO). Usuwamy je po zakończeniu testów albo wcześniej, gdy o to poprosisz przez formularz kontaktowy. Zgodę możesz wycofać w każdej chwili.</p></details>
     <noscript><p class="uwaga">Formularz wymaga włączonej obsługi JavaScript.</p></noscript>
   </form>
 </section>
@@ -153,17 +155,28 @@
     </article>
   </div>
 </section>
+
+<section id="kontakt">
+  <div class="kontakt-tekst wjazd">
+    <h2 data-t="kon">Napisz do nas</h2>
+    <p class="wiodacy" data-t="kon1">Masz problem z grą, pytanie albo pomysł na współpracę? Odpowiemy e-mailem.</p>
+    <p class="uwaga" data-t="kon2">Chcesz usunąć swoje dane? Wybierz temat „RODO i prywatność” i podaj nick z gry.</p>
+  </div>
+  <div class="szyba wjazd kontakt-karta"><div id="formularz-kontaktowy"></div><noscript><p>Formularz wymaga włączonej obsługi JavaScript. Możesz też napisać z gry, w oknie „Dla Rodziców”.</p></noscript></div>
+</section>
 </main>
 
 <footer>
   <div class="stopka">
     <a class="marka" href="#start"><img src="grafika/banan.svg" alt="" width="44" height="44"><span>BananaJama <b>Games</b></span></a>
-    <a href="https://bananajama69.github.io/luna-vs-figaro/privacy.html" data-pryw data-t="s_pryw">Polityka prywatności</a>
-    <button type="button" id="mail" data-t="s_mail">Pokaż e-mail kontaktowy</button>
+    <a href="https://bananajamagames.com/luna-vs-figaro/privacy.html" data-pryw data-t="s_pryw">Polityka prywatności</a>
+    <a href="#kontakt" data-t="s_mail">Napisz do nas</a>
     <span class="wkrotce" data-t="s_kan">Kanały TikTok &amp; YouTube — wkrótce</span>
   </div>
   <p data-t="prawa">© 2026 BananaJama Games — Mateusz Kloczkowski. Wszelkie prawa zastrzeżone.</p>
 </footer>
+<script src="kontakt-klucze.js"></script>
+<script src="kontakt.js"></script>
 <script src="teksty.js"></script>
 <script src="strona.js"></script>
 </body>

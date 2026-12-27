@@ -35,7 +35,9 @@ function ustawJezyk(j) {
     p.setAttribute('aria-label', t('postep').replace('%1', n).replace('%2', etapy[n - 1]));
   }
   if (komunikat) powiedz(...komunikat);
+  Kontakt.jezyk(j);
 }
+Kontakt.wstaw($('#formularz-kontaktowy'));
 const pamiec = { get() { try { return localStorage.getItem('jezyk'); } catch { return null; } }, set(j) { try { localStorage.setItem('jezyk', j); } catch { /* tryb prywatny */ } } };
 for (const b of $$('[data-j]')) b.addEventListener('click', () => { ustawJezyk(b.dataset.j); pamiec.set(b.dataset.j); });
 const zPrzegladarki = (navigator.language || 'pl').slice(0, 2);
@@ -150,14 +152,5 @@ form.addEventListener('submit', async e => {
     form.reset();
     wyslij.hidden = true;
   } else powiedz(wynik, 'zle');
-});
-
-/* ---- adres e-mail powstaje dopiero po kliknięciu, żeby nie zebrały go automaty ---- */
-$('#mail').addEventListener('click', e => {
-  const m = ['mat', 'eusz', 'kloc', 'zkow', 'ski'].join('') + String.fromCharCode(64) + ['gm', 'ail'].join('') + String.fromCharCode(46) + ['c', 'om'].join(''), a = d.createElement('a');
-  a.href = 'mail' + 'to:' + m;
-  a.textContent = m;
-  e.currentTarget.replaceWith(a);
-  a.focus();
 });
 }
