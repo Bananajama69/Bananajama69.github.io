@@ -48,6 +48,19 @@ h1{font-size:clamp(34px,4.7vw,58px)}
 .odznaki li{padding:6px 13px;border-radius:99px;background:rgba(255,210,60,.14);border:1px solid rgba(255,210,60,.45);font-weight:700;font-size:15px}.odznaki small{font-size:13px;font-weight:600;color:var(--zloto);margin-left:4px}
 .wiodacy{font-size:19px}
 .cechy{list-style:none;margin:0;align-content:start;padding:0;display:grid;gap:14px}.cechy b{display:block;font-size:18px}.cechy span,.swiaty span,.kroki span{color:var(--cichy)}
+#instalacja{max-width:none;margin-top:28px;padding:clamp(22px,3vw,40px)}
+#instalacja h3{font-size:clamp(27px,3.3vw,40px);margin-bottom:12px}#instalacja .wiodacy{max-width:44em}
+#instalacja h4{display:flex;align-items:center;gap:10px;margin:0 0 16px;font:800 22px/1.2 Baloo,Figtree,sans-serif;color:var(--zloto)}#instalacja h4 svg{width:28px;height:28px;flex:none}
+.instrukcja{list-style:none;margin:0;padding:0;counter-reset:i;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.instrukcja li{counter-increment:i;position:relative;padding:20px;border-radius:22px;background:rgba(7,26,20,.5);border:1px solid var(--brzeg)}
+.instrukcja li::before{content:counter(i);position:absolute;left:14px;top:14px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--zloto);color:var(--braz);font:800 25px Baloo,sans-serif}
+.instrukcja svg{display:block;width:100%;max-width:300px;margin:0 auto 18px}
+.instrukcja b{display:block;font:800 22px/1.2 Baloo,Figtree,sans-serif;margin-bottom:6px}.instrukcja span{color:var(--cichy)}.instrukcja a{color:var(--krem);font-weight:600;overflow-wrap:anywhere}
+.kropki{display:inline-block;padding:0 9px;border-radius:99px;background:#eef1f4;color:#33424e;font-style:normal;font-size:12px;line-height:22px;letter-spacing:2px;white-space:nowrap}
+.android{display:flex;align-items:center;gap:22px;margin-top:18px;padding:18px 22px;border-radius:22px;background:rgba(7,26,20,.5);border:1px solid var(--brzeg)}.android svg{width:132px;flex:none}.android b{display:block;font:800 21px/1.2 Baloo,Figtree,sans-serif;margin-bottom:4px}.android span{color:var(--cichy)}
+#instalacja>.uwaga{margin:16px 0 0}
+.puls{transform-box:fill-box;transform-origin:50% 50%}
+
 .swiaty-h{font-size:clamp(24px,3vw,32px);margin:52px 0 20px}
 .swiaty{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .swiaty li{overflow:hidden;border-radius:22px;padding-bottom:18px;transition:transform .25s}.swiaty img{width:100%}.swiaty b,.swiaty span{display:block;padding-inline:18px}.swiaty b{font:800 21px/1.2 Baloo,sans-serif;margin:14px 0 4px}.swiaty span{font-size:16px;line-height:1.4}
@@ -83,9 +96,11 @@ footer{background:#08201a;padding-block:32px;margin-top:40px}
 .js .swiaty .wjazd.widac:hover{transform:translateY(-6px)}
 .swiaty li:nth-child(2){transition-delay:.08s}.swiaty li:nth-child(3){transition-delay:.16s}.swiaty li:nth-child(4){transition-delay:.24s}
 @media(prefers-reduced-motion:no-preference){
+ .puls{animation:puls 2.2s ease-in-out infinite}
  .banan{animation:wskok 1s cubic-bezier(.3,1.5,.5,1) both,kolysz 4.5s ease-in-out 1s infinite}.cien{animation:cien 4.5s ease-in-out infinite}
  .oczy{animation:mrug 4.2s 2s infinite}.polysk{animation:polysk 5.5s 1s infinite}.iskra{animation:iskra 3s 1.2s infinite both}.i2{animation-delay:2.1s}.i3{animation-delay:2.9s}.napis{animation:wjedz .7s .45s both}
 }
+@keyframes puls{50%{transform:scale(1.07)}}
 @keyframes wskok{from{transform:scale(0) rotate(-100deg)}to{transform:none}}
 @keyframes kolysz{50%{transform:translateY(-12px) rotate(4deg)}}
 @keyframes cien{50%{transform:scaleX(.86)}}
@@ -95,13 +110,14 @@ footer{background:#08201a;padding-block:32px;margin-top:40px}
 @keyframes wjedz{from{opacity:0;transform:translateY(26px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .wjazd{opacity:1;transform:none}*{transition:none!important}}
 
-@media(max-width:960px){.opis{grid-template-columns:1fr}.okladka{aspect-ratio:16/9}.swiaty{grid-template-columns:1fr 1fr}#beta,#kontakt{grid-template-columns:1fr}}
+@media(max-width:960px){.opis{grid-template-columns:1fr}.okladka{aspect-ratio:16/9}.swiaty{grid-template-columns:1fr 1fr}.instrukcja{grid-template-columns:1fr}.instrukcja li{display:grid;grid-template-columns:minmax(200px,280px) 1fr;grid-template-rows:auto 1fr;column-gap:24px}.instrukcja svg{grid-row:span 2;margin:0}.instrukcja b{align-self:end}#beta,#kontakt{grid-template-columns:1fr}}
 @media(max-width:760px){
  header{flex-wrap:wrap;gap:4px 8px;padding:8px 16px}.jezyki button{min-width:40px}.jezyki{margin-left:auto}nav{order:3;width:100%;margin:0;justify-content:space-between}nav a{padding:10px 6px;font-size:15px}
  html{scroll-padding-top:120px}
  section,.stopka,footer>p{padding-left:16px;padding-right:16px}
  #start{grid-template-columns:1fr;min-height:0;gap:12px;padding-top:20px}.logo{order:-1}.logo svg{width:min(210px,52vw)}.napis{font-size:44px}
  .haslo p{font-size:18px;margin:14px 0 24px}.projekty{grid-template-columns:1fr}
+ .instrukcja li{display:block}.instrukcja svg{margin:0 auto 16px}.android{padding:18px;gap:16px}.android svg{width:104px}
  /* Rozmycie nad ruchomym tłem męczy telefony. */
  .szyba{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(150deg,rgba(38,84,66,.94),rgba(20,55,44,.94))}
 }

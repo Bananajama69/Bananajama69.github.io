@@ -35,9 +35,8 @@ function ustawJezyk(j) {
     p.setAttribute('aria-label', t('postep').replace('%1', n).replace('%2', etapy[n - 1]));
   }
   if (komunikat) powiedz(...komunikat);
-  Kontakt.jezyk(j);
+  window.Kontakt?.jezyk(j);
 }
-Kontakt.wstaw($('#formularz-kontaktowy'));
 const pamiec = { get() { try { return localStorage.getItem('jezyk'); } catch { return null; } }, set(j) { try { localStorage.setItem('jezyk', j); } catch { /* tryb prywatny */ } } };
 for (const b of $$('[data-j]')) b.addEventListener('click', () => { ustawJezyk(b.dataset.j); pamiec.set(b.dataset.j); });
 const zPrzegladarki = (navigator.language || 'pl').slice(0, 2);

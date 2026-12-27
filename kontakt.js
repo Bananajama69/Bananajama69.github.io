@@ -5,6 +5,7 @@ window.Kontakt = (() => {
 const KLUCZE = window.KONTAKT_KLUCZE ?? {};
 const BAZA = 'https://lunaandfigaro-7ad20-default-rtdb.europe-west1.firebasedatabase.app';
 const MAKS = 1000, MIEJSC = 200, PRZERWA = 60000, NAJSZYBCIEJ = 3000;
+const BEZ_TURNSTILE = 9000;
 const LOKALNIE = ['localhost', '127.0.0.1', ''].includes(location.hostname);
 const TEMATY = ['gra', 'ogolne', 'wspolpraca', 'rodo'];
 const T = {
@@ -13,7 +14,7 @@ const T = {
     tresc: 'Wiadomość', licznik: '%1 / %2 znaków', captcha: 'Sprawdzenie, czy piszesz Ty, a nie robot', zadanie: 'Ile to jest %1 + %2?', czekaj_ts: 'Sprawdzenie wczyta się, gdy zaczniesz pisać.', wyslij: 'Wyślij wiadomość', wysylam: 'Wysyłam…',
     info: 'Użyjemy tych danych tylko do odpowiedzi. Masz mniej niż 14 lat? Poproś rodzica, żeby napisał za Ciebie.', pryw: 'Polityka prywatności',
     e_imie: 'Wpisz imię lub nick: od 2 do 40 znaków, bez < i >.', e_email: 'Sprawdź adres e-mail, np. imie@example.com.', e_temat: 'Wybierz temat z listy.', e_tresc: 'Napisz co najmniej 10 znaków.',
-    e_captcha: 'Wynik się nie zgadza. Spróbuj jeszcze raz.', e_ts: 'Poczekaj, aż sprawdzenie się zakończy, i wyślij ponownie.', e_ts_brak: 'Sprawdzenie nie działa. Wyłącz blokowanie treści dla tej strony i odśwież ją.',
+    e_captcha: 'Wynik się nie zgadza. Spróbuj jeszcze raz.', e_ts: 'Poczekaj, aż sprawdzenie się zakończy, i wyślij ponownie.',
     e_szybko: 'To było bardzo szybko. Sprawdź wiadomość i wyślij ją za chwilę.', e_przerwa: 'Przed chwilą wysłaliśmy Twoją wiadomość. Następną wyślesz za %1 s.', e_siec: 'Nie udało się wysłać. Twoja wiadomość nadal tu jest, więc spróbuj ponownie za chwilę.',
     e_popraw: 'Popraw zaznaczone pola.', ok: 'Dziękujemy, wiadomość dotarła!', ok2: 'Odpiszemy na adres %1.', nowa: 'Napisz kolejną wiadomość', test: 'Tryb testowy (tylko na Twoim komputerze)', t_w3: 'brak klucza Web3Forms: zapis do Firebase', t_ts: 'brak klucza Turnstile: proste zadanie'
   },
@@ -22,7 +23,7 @@ const T = {
     tresc: 'Nachricht', licznik: '%1 / %2 Zeichen', captcha: 'Kurze Prüfung, dass du kein Roboter bist', zadanie: 'Wie viel ist %1 + %2?', czekaj_ts: 'Die Prüfung lädt, sobald du zu schreiben beginnst.', wyslij: 'Nachricht senden', wysylam: 'Wird gesendet…',
     info: 'Wir verwenden diese Daten nur für die Antwort. Unter 14? Bitte deine Eltern, für dich zu schreiben.', pryw: 'Datenschutzerklärung',
     e_imie: 'Gib einen Namen mit 2 bis 40 Zeichen ein, ohne < und >.', e_email: 'Prüfe die E-Mail-Adresse, z. B. name@example.com.', e_temat: 'Wähle ein Thema aus der Liste.', e_tresc: 'Schreib mindestens 10 Zeichen.',
-    e_captcha: 'Das Ergebnis stimmt nicht. Versuch es noch einmal.', e_ts: 'Warte, bis die Prüfung fertig ist, und sende dann erneut.', e_ts_brak: 'Die Prüfung lädt nicht. Schalte den Inhaltsblocker für diese Seite aus und lade sie neu.',
+    e_captcha: 'Das Ergebnis stimmt nicht. Versuch es noch einmal.', e_ts: 'Warte, bis die Prüfung fertig ist, und sende dann erneut.',
     e_szybko: 'Das ging sehr schnell. Prüfe die Nachricht und sende sie gleich noch einmal.', e_przerwa: 'Deine Nachricht wurde gerade gesendet. Die nächste geht in %1 s.', e_siec: 'Senden fehlgeschlagen. Deine Nachricht ist noch da, versuch es gleich noch einmal.',
     e_popraw: 'Bitte korrigiere die markierten Felder.', ok: 'Danke, deine Nachricht ist angekommen!', ok2: 'Wir antworten an %1.', nowa: 'Weitere Nachricht schreiben', test: 'Testmodus (nur auf deinem Computer)', t_w3: 'kein Web3Forms-Schlüssel: Speicherung in Firebase', t_ts: 'kein Turnstile-Schlüssel: einfache Aufgabe'
   },
@@ -31,7 +32,7 @@ const T = {
     tresc: 'Message', licznik: '%1 / %2 characters', captcha: 'A quick check that you are not a robot', zadanie: 'What is %1 + %2?', czekaj_ts: 'The check loads once you start typing.', wyslij: 'Send message', wysylam: 'Sending…',
     info: 'We only use this data to reply. Under 14? Ask a parent to write for you.', pryw: 'Privacy policy',
     e_imie: 'Enter a name of 2 to 40 characters, without < and >.', e_email: 'Check the email address, e.g. name@example.com.', e_temat: 'Choose a topic from the list.', e_tresc: 'Write at least 10 characters.',
-    e_captcha: 'That is not the right answer. Please try again.', e_ts: 'Wait for the check to finish, then send again.', e_ts_brak: 'The check cannot load. Turn off content blocking for this page and reload it.',
+    e_captcha: 'That is not the right answer. Please try again.', e_ts: 'Wait for the check to finish, then send again.',
     e_szybko: 'That was very quick. Check your message and send it again in a moment.', e_przerwa: 'We have just sent your message. You can send another in %1 s.', e_siec: 'Sending failed. Your message is still here, so try again in a moment.',
     e_popraw: 'Please correct the highlighted fields.', ok: 'Thank you, your message has arrived!', ok2: 'We will reply to %1.', nowa: 'Write another message', test: 'Test mode (only on your computer)', t_w3: 'no Web3Forms key: saved to Firebase', t_ts: 'no Turnstile key: simple sum'
   }
@@ -54,6 +55,8 @@ const HTML = `
 <div class="kf-ok" hidden tabindex="-1"><p class="kf-ok1" data-k="ok"></p><p class="kf-ok2"></p><button type="button" class="kf-nowa" data-k="nowa"></button></div>`;
 
 let el, f, j = 'pl', stan = null, start = 0, wysylanie = false, dokad = '';
+// proste = zamiast Turnstile jest dodawanie: bez klucza albo gdy wtyczka lub sieć blokuje Cloudflare.
+let proste = !KLUCZE.turnstile, straz = 0;
 let suma = [0, 0], tsId = null, tsLad = null, token = '';
 const $ = s => el.querySelector(s);
 const t = (k, ...w) => w.reduce((s, x, i) => s.replace('%' + (i + 1), x), T[j][k]);
@@ -70,7 +73,7 @@ function teksty() {
   for (const e of el.querySelectorAll('.kf-blad')) if (e.dataset.b) e.textContent = t(e.dataset.b);
   if (stan) powiedz(...stan);
   if (dokad) $('.kf-ok2').textContent = t('ok2', dokad);
-  if (!KLUCZE.turnstile) $('.kf-captcha label').textContent = t('zadanie', ...suma);
+  if (proste) $('.kf-captcha label').textContent = t('zadanie', ...suma);
   else if (tsId !== null) pokazTurnstile(); // widżet w nowym języku
   else $('.kf-captcha').textContent = t('czekaj_ts');
 }
@@ -94,28 +97,50 @@ function noweZadanie() {
   $('.kf-captcha').innerHTML = '<label for="k-wynik"></label><input id="k-wynik" name="wynik" type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-describedby="k-captcha-b">';
   $('.kf-captcha label').textContent = t('zadanie', ...suma);
 }
+/** Turnstile nie działa (np. AdBlock): formularz ma działać dalej, więc pokazujemy dodawanie. */
+function bezTurnstile() {
+  clearTimeout(straz);
+  if (proste) return;
+  proste = true;
+  token = '';
+  try { if (tsId !== null) window.turnstile.remove(tsId); } catch { /* widżet już nie istnieje */ }
+  tsId = null;
+  noweZadanie();
+  blad('captcha');
+}
+const pilnuj = () => { clearTimeout(straz); straz = setTimeout(bezTurnstile, BEZ_TURNSTILE); };
 /** Skrypt Cloudflare ładujemy dopiero, gdy ktoś zaczyna pisać: samo oglądanie strony niczego tam nie wysyła. */
 function wczytajTurnstile() {
-  return tsLad ??= new Promise((ok, zle) => {
-    const s = document.createElement('script');
-    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-    s.onload = () => (window.turnstile ? ok() : zle());
-    s.onerror = zle;
-    document.head.append(s);
-  }).then(pokazTurnstile, () => { tsLad = null; blad('captcha', 'e_ts_brak'); });
+  if (tsLad || proste) return;
+  tsLad = true;
+  pilnuj();
+  const s = document.createElement('script');
+  s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  s.onload = pokazTurnstile;
+  s.onerror = bezTurnstile;
+  document.head.append(s);
 }
 function pokazTurnstile() {
-  if (tsId !== null) window.turnstile.remove(tsId);
+  if (proste) return;
+  pilnuj();
   token = '';
-  $('.kf-captcha').textContent = '';
-  tsId = window.turnstile.render($('.kf-captcha'), {
-    sitekey: KLUCZE.turnstile, theme: 'dark', size: 'flexible', language: j, action: 'kontakt',
-    callback: x => { token = x; blad('captcha'); }, 'expired-callback': () => { token = ''; },
-    'error-callback': () => { token = ''; blad('captcha', 'e_ts_brak'); return true; }
-  });
+  try {
+    if (tsId !== null) window.turnstile.remove(tsId);
+    $('.kf-captcha').textContent = '';
+    tsId = window.turnstile.render($('.kf-captcha'), {
+      sitekey: KLUCZE.turnstile, theme: 'dark', size: 'flexible', language: j, action: 'kontakt',
+      callback: x => { clearTimeout(straz); token = x; blad('captcha'); },
+      // Widżet prosi o kliknięcie: działa, tylko czeka na człowieka.
+      'before-interactive-callback': () => clearTimeout(straz),
+      'expired-callback': () => { token = ''; },
+      'error-callback': () => { bezTurnstile(); return true; }
+    });
+  } catch { bezTurnstile(); }
 }
 function odNowa() {
-  if (KLUCZE.turnstile) { token = ''; if (tsId !== null) window.turnstile.reset(tsId); } else noweZadanie();
+  if (proste) return noweZadanie();
+  token = '';
+  if (tsId !== null) window.turnstile.reset(tsId);
 }
 
 /* ---- wysyłka ---- */
@@ -161,12 +186,12 @@ async function wyslij(e) {
   spr('email', /^[^@\s<>]+@[^@\s<>]+\.[a-z]{2,}$/i.test(d.email), 'e_email');
   spr('temat', TEMATY.includes(d.temat), 'e_temat');
   spr('tresc', d.tresc.length >= 10, 'e_tresc');
-  if (KLUCZE.turnstile) { if (!tsLad) wczytajTurnstile(); spr('captcha', token, 'e_ts'); } else spr('captcha', f.wynik.value.trim() === String(suma[0] + suma[1]), 'e_captcha');
+  if (!proste) { wczytajTurnstile(); spr('captcha', token, 'e_ts'); } else spr('captcha', f.wynik.value.trim() === String(suma[0] + suma[1]), 'e_captcha');
   if (zle.length) {
     // Samo Turnstile jeszcze pracuje: nie ma czego poprawiać, trzeba chwilę poczekać.
-    if (KLUCZE.turnstile && zle[0] === 'captcha') { powiedz(null); return; }
+    if (!proste && zle[0] === 'captcha') { powiedz(null); return; }
     powiedz('e_popraw', 'zle');
-    if (zle[0] === 'captcha' && !KLUCZE.turnstile) { noweZadanie(); blad('captcha', 'e_captcha'); }
+    if (zle[0] === 'captcha') { noweZadanie(); blad('captcha', 'e_captcha'); }
     ($('#k-' + zle[0]) ?? $('#k-wynik'))?.focus();
     return;
   }
@@ -205,8 +230,8 @@ return {
     el.innerHTML = HTML;
     f = $('form');
     start = Date.now();
-    if (!KLUCZE.turnstile) noweZadanie();
-    else for (const z of ['focusin', 'input']) f.addEventListener(z, () => { if (!tsLad) wczytajTurnstile(); });
+    if (proste) noweZadanie();
+    else for (const z of ['focusin', 'input']) f.addEventListener(z, wczytajTurnstile);
     f.addEventListener('submit', wyslij);
     f.tresc.addEventListener('input', licznik);
     f.addEventListener('input', e => { const p = e.target.id.slice(2); if (['imie', 'email', 'temat', 'tresc'].includes(p) && $(`#k-${p}-b`).dataset.b) blad(p); });
@@ -216,3 +241,8 @@ return {
   jezyk(nowy) { if (nowy !== j) { j = nowy; if (el) teksty(); } }
 };
 })();
+// Miejsce oznaczone data-od-razu dostaje formularz natychmiast, zanim wczyta się reszta strony.
+{
+  const miejsce = document.querySelector('#formularz-kontaktowy[data-od-razu]');
+  if (miejsce) window.Kontakt.wstaw(miejsce, ['pl', 'de', 'en'].includes(document.documentElement.lang) ? document.documentElement.lang : 'pl');
+}
