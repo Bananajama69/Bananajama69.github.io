@@ -15,6 +15,8 @@ const t = k => TEKSTY[jezyk][k] ?? TEKSTY.pl[k];
 function ustawJezyk(j) {
   jezyk = j;
   d.documentElement.lang = j;
+  d.title = t('tytul_str');
+  $('meta[name=description]').content = t('opis_str');
   // Teksty pochodzą tylko z naszych plików, więc innerHTML jest tu bezpieczne.
   for (const e of $$('[data-t]')) e.innerHTML = t(e.dataset.t).replace(/&(?!\w+;)/g, '&amp;');
   for (const e of $$('[data-alt]')) e.alt = t(e.dataset.alt);

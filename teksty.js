@@ -1,6 +1,7 @@
 // Tłumaczenia. Polski jest w index.html; tu są niemiecki, angielski i komunikaty formularza w trzech językach.
 const TEKSTY = {
   pl: {
+    tytul_str: 'BananaJama Games – rodzinne gry 3D i przygodowe', opis_str: 'Małe studio gier dla całej rodziny. Zagraj w przeglądarce w „Luna & Figaro: Wspaniałe Przygody”: wyścigi 3D psa i kota, także online dla 2 graczy.',
     e_nick: 'Wpisz nick: od 2 do 24 znaków.', e_znaki: 'Nick i kontakt nie mogą zawierać znaków < > & { } $ #.', e_plat: 'Wybierz platformę: Android, iOS albo PC.',
     e_kon: 'Ten kontakt jest za krótki. Popraw go albo zostaw puste pole.', wysylam: 'Wysyłam…', ok: 'Dziękujemy, jesteś na liście! Odezwiemy się, gdy ruszą testy na Twojej platformie.',
     ok2: 'Dziękujemy, jesteś na liście! Bez kontaktu nie wyślemy zaproszenia, więc śledź tę stronę.',
@@ -8,6 +9,7 @@ const TEKSTY = {
     etapy: ['Pomysł', 'Prototyp', 'Produkcja', 'Testy', 'Premiera'], postep: 'Etap %1 z 5: %2'
   },
   de: {
+    tytul_str: 'BananaJama Games – 3D- und Abenteuerspiele für die Familie', opis_str: 'Kleines Spielestudio für die ganze Familie. Spiel „Luna & Figaro: Wunderbare Abenteuer“ direkt im Browser: 3D-Rennen mit Hund und Katze, auch online zu zweit.',
     pomin: 'Zum Inhalt springen', menu: 'Menü', n_gry: 'Unsere Spiele', n_dev: 'In Arbeit',
     h1: 'Wir machen 3D- und Abenteuerspiele voller Leidenschaft für Web, iOS und Android',
     wstep: 'Wir sind ein kleines Studio mit einem großen Herz für Tiere. Unser erstes Spiel läuft schon im Browser.',
@@ -42,6 +44,7 @@ const TEKSTY = {
     etapy: ['Idee', 'Prototyp', 'Produktion', 'Tests', 'Release'], postep: 'Phase %1 von 5: %2'
   },
   en: {
+    tytul_str: 'BananaJama Games – family 3D and adventure games', opis_str: 'A small game studio for the whole family. Play “Luna & Figaro: Wonderful Adventures” in your browser: 3D dog and cat races, also online for 2 players.',
     pomin: 'Skip to content', menu: 'Menu', n_gry: 'Our games', n_dev: 'In the works',
     h1: 'We make 3D and adventure games full of passion for Web, iOS and Android',
     wstep: 'We are a small studio with a big heart for animals. Our first game already runs in your browser.',
