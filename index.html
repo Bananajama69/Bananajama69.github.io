@@ -7,7 +7,8 @@
 <meta name="description" content="Małe studio gier dla całej rodziny. Zagraj w przeglądarce w „Luna &amp; Figaro: Wspaniałe Przygody”: wyścigi 3D psa i kota, także online dla 2 graczy.">
 <meta name="keywords" content="BananaJama Games, Luna i Figaro, gry 3D, gry przygodowe, gry dla dzieci, gry rodzinne, gra w przeglądarce, Browserspiel, Kinderspiele, Familienspiele, 3D-Spiele, browser game, kids games, family games, 3D adventure games">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src https://lunaandfigaro-7ad20-default-rtdb.europe-west1.firebasedatabase.app https://api.web3forms.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src https://lunaandfigaro-7ad20-default-rtdb.europe-west1.firebasedatabase.app https://api.web3forms.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="msvalidate.01" content="287D0D6658B7E03F7BE78002485A408C" />
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0d271f">
 <link rel="canonical" href="https://bananajamagames.com/">
@@ -34,7 +35,7 @@
 <meta name="twitter:image:alt" content="Golden retrieverka Luna i czarno-biały kot Figaro pod szyldem BananaJama Games">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bananajamagames.com/#studio","name":"BananaJama Games","url":"https://bananajamagames.com/","logo":"https://bananajamagames.com/grafika/ikona-180.png"},{"@type":"WebSite","@id":"https://bananajamagames.com/#strona","url":"https://bananajamagames.com/","name":"BananaJama Games","description":[{"@language":"pl","@value":"Małe studio gier dla całej rodziny. Zagraj w przeglądarce w „Luna & Figaro: Wspaniałe Przygody”: wyścigi 3D psa i kota, także online dla 2 graczy."},{"@language":"de","@value":"Kleines Spielestudio für die ganze Familie. Spiel „Luna & Figaro: Wunderbare Abenteuer“ direkt im Browser: 3D-Rennen mit Hund und Katze, auch online zu zweit."},{"@language":"en","@value":"A small game studio for the whole family. Play “Luna & Figaro: Wonderful Adventures” in your browser: 3D dog and cat races, also online for 2 players."}],"inLanguage":["pl","de","en"],"publisher":{"@id":"https://bananajamagames.com/#studio"}}]}</script>
 <link rel="preload" href="czcionki/baloo2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styl.css?v=76">
+<link rel="stylesheet" href="styl.css?v=78">
 <link rel="stylesheet" href="kontakt.css?v=73">
 <script src="start.js"></script>
 </head>
@@ -47,6 +48,7 @@
   <nav aria-label="Menu" data-al="menu">
     <a href="#gry" data-t="n_gry">Nasze gry</a>
     <a href="#beta">Beta Lab</a>
+    <a href="#kody" data-t="n_kod">Kody</a>
     <a href="#devlog" data-t="n_dev">W produkcji</a>
     <a href="#kontakt" data-t="n_kon">Kontakt</a>
   </nav>
@@ -100,7 +102,7 @@
     <div class="opis">
       <div>
       <ul class="odznaki"><li>Godot 4</li><li>WebGL</li><li data-t="cross">Cross-Platform Multiplayer</li></ul>
-      <p class="wiodacy" data-t="gra1">Golden retrieverka Luna i kot Figaro ścigają się o smaczki w kolorowych światach 3D. Wybierasz, kim grasz, a w Szafie Zwierzaków przebierasz oboje.</p>
+      <p class="wiodacy" data-t="gra1">Golden retrieverka Luna i kot Figaro ścigają się o smaczki w 5 Przygodach. Po drodze otwierasz Magiczne Skrzynie, przeganiasz psotne Wiewiórki i urządzasz zwierzakom własny pokój.</p>
       <div class="guziki">
         <a class="guzik zloty" href="https://bananajamagames.com/luna-vs-figaro/" data-t="graj">GRAJ TERAZ (Web)</a>
         <a class="guzik szklo" href="#beta" data-t="dolacz">DOŁĄCZ DO BETA TESTÓW</a>
@@ -113,6 +115,21 @@
       </ul>
     </div>
   </article>
+  <section id="galeria" aria-labelledby="gal-t">
+    <h3 id="gal-t" class="wjazd" data-t="gal">Zobacz grę w ruchu</h3>
+    <div class="klip wjazd"><video id="klip" src="grafika/gra/klip.mp4" poster="grafika/gra/klip.webp" width="1280" height="720" muted loop playsinline preload="none" aria-describedby="gal-o"></video><button type="button" id="klip-guzik" data-al="klip_stop" aria-label="Zatrzymaj film"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-stop" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="i-graj" d="M8 5l11 7-11 7z"/></svg></button></div>
+    <p id="gal-o" class="uwaga" data-t="gal1">Film i zdjęcia pochodzą prosto z gry. Dotknij zdjęcia, żeby je powiększyć.</p>
+    <ul class="zdjecia">
+      <li><button type="button" data-foto="zjezdzalnie"><img src="grafika/gra/zjezdzalnie-m.webp" width="720" height="405" loading="lazy" decoding="async" data-alt="z_zjezdzalnie" alt="Świat Rozrywki: tęczowa Mega-Zjeżdżalnia"><span data-t="z_zjezdzalnie">Świat Rozrywki: tęczowa Mega-Zjeżdżalnia</span></button></li>
+      <li><button type="button" data-foto="skrzynia"><img src="grafika/gra/skrzynia-m.webp" width="720" height="405" loading="lazy" decoding="async" data-alt="z_skrzynia" alt="Magiczna Skrzynia i psotne Wiewiórki"><span data-t="z_skrzynia">Magiczna Skrzynia i psotne Wiewiórki</span></button></li>
+      <li><button type="button" data-foto="gokarty"><img src="grafika/gra/gokarty-m.webp" width="720" height="405" loading="lazy" decoding="async" data-alt="z_gokarty" alt="Tor Gokartów: kto pierwszy na mecie?"><span data-t="z_gokarty">Tor Gokartów: kto pierwszy na mecie?</span></button></li>
+      <li><button type="button" data-foto="zoo"><img src="grafika/gra/zoo-m.webp" width="720" height="405" loading="lazy" decoding="async" data-alt="z_zoo" alt="Mini-Zoo: żyrafa, panda i flaming"><span data-t="z_zoo">Mini-Zoo: żyrafa, panda i flaming</span></button></li>
+      <li><button type="button" data-foto="miasto"><img src="grafika/gra/miasto-m.webp" width="720" height="405" loading="lazy" decoding="async" data-alt="z_miasto" alt="Wesołe miasteczko z Diabelskim Młynem"><span data-t="z_miasto">Wesołe miasteczko z Diabelskim Młynem</span></button></li>
+      <li><button type="button" data-foto="willa"><img src="grafika/gra/willa-m.webp" width="720" height="405" loading="lazy" decoding="async" data-alt="z_willa" alt="Królewska Willa w Pokoju Luny i Figaro"><span data-t="z_willa">Królewska Willa w Pokoju Luny i Figaro</span></button></li>
+      <li><button type="button" data-foto="slodycze"><img src="grafika/gra/slodycze-m.webp" width="720" height="405" loading="lazy" decoding="async" data-alt="z_slodycze" alt="Kraina Słodyczy i chmara Myszek"><span data-t="z_slodycze">Kraina Słodyczy i chmara Myszek</span></button></li>
+      <li><button type="button" data-foto="las"><img src="grafika/gra/las-m.webp" width="720" height="405" loading="lazy" decoding="async" data-alt="z_las" alt="Nocny las z czołówkami na głowach"><span data-t="z_las">Nocny las z czołówkami na głowach</span></button></li>
+    </ul>
+  </section>
   <section id="instalacja" class="szyba" aria-labelledby="inst-t">
     <h3 id="inst-t" data-t="inst">Zainstaluj grę na telefonie (pełny ekran)</h3>
     <p class="wiodacy" data-t="inst1">Trzy dotknięcia i gra ma własną ikonę obok innych aplikacji. Otwiera się na całym ekranie, bez pasków przeglądarki.</p>
@@ -163,6 +180,45 @@
     <li class="szyba wjazd"><img src="grafika/p4.svg" alt="" width="640" height="360"><b data-t="p4">Kosmiczna Wyprawa</b><span data-t="p4o">4 poziomy: od Księżyca po Planetę Smaczków</span></li>
     <li class="szyba wjazd"><img src="grafika/p5.svg" alt="" width="640" height="360"><b data-t="p5">Kraina Słodyczy</b><span data-t="p5o">4 poziomy: od piernikowego mostu po zamek z waty cukrowej</span></li>
   </ol>
+  <article id="mega" class="wjazd">
+    <div class="mega-tekst">
+      <p class="mega-znak" data-t="m_znak">Nowość</p>
+      <h3 data-t="m_t">MEGA DODATEK: Noc, Woda i Wyścigi</h3>
+      <p class="wiodacy" data-t="m_1">Największa atrakcja to Świat Rozrywki: otwarta mapa z Mega-Zjeżdżalniami 3D, Mini-Zoo i wesołym miasteczkiem. Każda z 6 mini-gier kończy się fajerwerkami i deszczem monet.</p>
+      <ul>
+        <li><b data-t="m_a">Świat Rozrywki</b><span data-t="m_ao">Tęczowa Mega-Zjeżdżalnia, Diabelski Młyn, piniaty i mosty dla dwojga</span></li>
+        <li><b data-t="m_b">Nocny las</b><span data-t="m_bo">Świetliki, świecące grzyby i czołówki na głowach</span></li>
+        <li><b data-t="m_c">Aquapark</b><span data-t="m_co">Wodne zjeżdżalnie i skoki nad basenami</span></li>
+        <li><b data-t="m_d">Tor Gokartów i Deskorolek</b><span data-t="m_do">Dopalacze TURBO i szybki rywal na każdym zakręcie</span></li>
+      </ul>
+      <p class="mega-bonus" data-t="m_bon">Do tego 500 Złotych Monet na start.</p>
+    </div>
+    <button type="button" class="mega-foto" data-foto="miasto"><img src="grafika/gra/miasto-m.webp" width="720" height="405" loading="lazy" decoding="async" data-alt="z_miasto" alt="Wesołe miasteczko z Diabelskim Młynem"></button>
+  </article>
+  <h3 class="swiaty-h wjazd" data-t="now">Co jeszcze czeka w grze</h3>
+  <ul class="nowosci">
+    <li class="szyba wjazd szeroka"><img src="grafika/gra/willa-m.webp" alt="" width="720" height="405" loading="lazy" decoding="async"><div><b data-t="w1">Pokój 3D Luny i Figaro</b><span data-t="w1o">Meblujesz, uczysz zwierzaki sztuczek gestami i pieczesz smaczki w kuchni. Królewska Willa dokłada piętro, taras i zjeżdżalnię.</span></div></li>
+    <li class="szyba wjazd szeroka"><img src="grafika/gra/skrzynia-m.webp" alt="" width="720" height="405" loading="lazy" decoding="async"><div><b data-t="w2">Magiczne Skrzynie</b><span data-t="w2o">Znikają po kilkunastu sekundach, a w środku są Złote Monety. Im trudniejszy poziom, tym więcej monet i tym szybszy rywal.</span></div></li>
+    <li class="szyba wjazd"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 40c10-2 14-12 9-21-4-8-14-8-15 0 0 5 6 5 7 9" fill="#e8893c"/><ellipse cx="21" cy="33" rx="10" ry="9" fill="#d9742a"/><circle cx="14" cy="21" r="8" fill="#e8893c"/><path d="M10 15l1-6 5 4zM17 14l4-4 1 7z" fill="#d9742a"/><circle cx="12" cy="20" r="1.7" fill="#3a2a18"/><ellipse cx="20" cy="35" rx="5" ry="6" fill="#fff0d8"/></svg><div><b data-t="w3">Wiewiórki i Myszki</b><span data-t="w3o">W połowie wyścigu wpada psotna chmara i podbiera smaczki.</span></div></li>
+    <li class="szyba wjazd"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="34" height="38" rx="6" fill="#7a3fb0"/><rect x="12" y="5" width="3" height="38" fill="#5b2c88"/><path d="M28 13l3 6.500 7 .8-5.200 4.800 1.500 7L28 28.600 21.700 32l1.500-7L18 20.300l7-.8z" fill="#ffd23c"/></svg><div><b data-t="w4">Album Naklejek</b><span data-t="w4o">12 odznak do zdobycia i nagroda za każdą pełną stronę.</span></div></li>
+    <li class="szyba wjazd"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 15l9 8 9-14 9 14 9-8-4 22H10z" fill="#ffd23c"/><rect x="10" y="36" width="28" height="6" rx="3" fill="#f2a81c"/><circle cx="24" cy="29" r="3.500" fill="#ff5fa2"/></svg><div><b data-t="w5">Turniej Weekendowy</b><span data-t="w5o">W sobotę i niedzielę walczysz o TOP 10 i Złotą Koronę Mistrza.</span></div></li>
+    <li class="szyba wjazd"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l10 27H14z" fill="#5b62c9"/><ellipse cx="24" cy="33" rx="19" ry="6" fill="#4a50ab"/><path d="M24 12l1.500 3.500 3.800.4-2.900 2.500.9 3.700-3.300-2-3.300 2 .9-3.700-2.900-2.500 3.800-.4z" fill="#ffd23c"/><path d="M36 38l-3 5h4l-2 4" fill="none" stroke="#ffd23c" stroke-width="2" stroke-linejoin="round"/></svg><div><b data-t="w6">Moda Sezon 3</b><span data-t="w6o">Kapelusz czarodzieja, plecak odrzutowy i smuga błyskawic.</span></div></li>
+  </ul>
+</section>
+
+<section id="kody">
+  <h2 data-t="kod">Kody Promocyjne i Prezenty dla Testerów</h2>
+  <p class="wiodacy" data-t="kod1">Kody rozdajemy testerom i uczestnikom naszych zabaw. Początek kodu mówi, co odblokujesz.</p>
+  <ul class="bilety">
+    <li class="wjazd"><code>WORLD-</code><b data-t="k_w">Przygody (World Pass)</b></li>
+    <li class="wjazd"><code>S1-</code><b data-t="k_s1">Moda Sezon 1</b></li>
+    <li class="wjazd"><code>S2-</code><b data-t="k_s2">Moda Sezon 2</b></li>
+    <li class="wjazd"><code>S3-</code><b data-t="k_s3">Moda Sezon 3</b></li>
+    <li class="wjazd"><code>MEGA-</code><b data-t="k_m">Mega Dodatek</b></li>
+    <li class="wjazd"><code>ROOM-</code><b data-t="k_r">Królewska Willa</b></li>
+    <li class="wjazd bilet-all"><code>ALL-</code><b data-t="k_a">Wszystko naraz</b></li>
+  </ul>
+  <p class="uwaga" data-t="kod2">Kod wpisujesz w grze, w oknie „Opcje Premium”. Każdy działa jeden raz i zostaje przypisany do Twojego konta.</p>
 </section>
 
 <section id="beta">
@@ -231,12 +287,14 @@
   <div class="stopka">
     <a class="marka" href="#start"><img src="grafika/banan.svg" alt="" width="44" height="44"><span>BananaJama <b>Games</b></span></a>
     <a href="https://bananajamagames.com/luna-vs-figaro/privacy.html" data-pryw data-t="s_pryw">Polityka prywatności</a>
-    <a href="#kontakt" data-t="s_mail">Napisz do nas</a>
-    <span class="wkrotce" data-t="s_kan">Kanały TikTok &amp; YouTube — wkrótce</span>
+    <a href="mailto:kontakt@bananajamagames.com">kontakt@bananajamagames.com</a>
+    <a class="kanal" href="https://www.tiktok.com/@bananajamagames" target="_blank" rel="noopener noreferrer me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.600 5.800A4.300 4.300 0 0 1 15.500 3h-3.100v12.400a2.600 2.600 0 1 1-1.900-2.500V9.700a5.700 5.700 0 1 0 5 5.700V9a7.300 7.300 0 0 0 4.300 1.400V7.300a4.300 4.300 0 0 1-3.200-1.500z"/></svg>TikTok @BananaJamaGames</a>
+    <span class="wkrotce kanal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.200a3 3 0 0 0-2.100-2.100C18 5.500 12 5.500 12 5.500s-6 0-7.900.6A3 3 0 0 0 2 8.200 31 31 0 0 0 1.600 12 31 31 0 0 0 2 15.800a3 3 0 0 0 2.100 2.100c1.900.6 7.900.6 7.900.6s6 0 7.900-.6a3 3 0 0 0 2.100-2.100 31 31 0 0 0 .4-3.800 31 31 0 0 0-.4-3.800zM10 15V9l5.200 3z"/></svg><span data-t="s_kan">YouTube: wkrótce</span></span>
   </div>
   <p data-t="prawa">© 2026 BananaJama Games — Mateusz Kloczkowski. Wszelkie prawa zastrzeżone.</p>
 </footer>
-<script src="teksty.js?v=76"></script>
-<script src="strona.js?v=74"></script>
+<script src="teksty.js?v=78"></script>
+<script src="strona.js?v=78"></script>
+<script src="galeria.js?v=78"></script>
 </body>
 </html>
