@@ -7,7 +7,7 @@
 <meta name="description" content="Małe studio gier dla całej rodziny. Zagraj w przeglądarce w „Luna &amp; Figaro: Wspaniałe Przygody”: wyścigi 3D psa i kota, także online dla 2 graczy.">
 <meta name="keywords" content="BananaJama Games, Luna i Figaro, gry 3D, gry przygodowe, gry dla dzieci, gry rodzinne, gra w przeglądarce, Browserspiel, Kinderspiele, Familienspiele, 3D-Spiele, browser game, kids games, family games, 3D adventure games">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://lunaandfigaro-7ad20-default-rtdb.europe-west1.firebasedatabase.app https://api.web3forms.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src https://lunaandfigaro-7ad20-default-rtdb.europe-west1.firebasedatabase.app https://api.web3forms.com; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="msvalidate.01" content="287D0D6658B7E03F7BE78002485A408C" />
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0d271f">
@@ -24,7 +24,7 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Golden retrieverka Luna i niebiesko-szary kot Figaro pod szyldem BananaJama Games">
+<meta property="og:image:alt" content="Golden retrieverka Luna i czarno-biały kot Figaro pod szyldem BananaJama Games">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:locale:alternate" content="de_DE">
 <meta property="og:locale:alternate" content="en_US">
@@ -32,10 +32,10 @@
 <meta name="twitter:title" content="BananaJama Games – rodzinne gry 3D i przygodowe">
 <meta name="twitter:description" content="Małe studio gier dla całej rodziny. Zagraj w przeglądarce w „Luna &amp; Figaro: Wspaniałe Przygody”: wyścigi 3D psa i kota, także online dla 2 graczy.">
 <meta name="twitter:image" content="https://bananajamagames.com/grafika/og-studio.jpg">
-<meta name="twitter:image:alt" content="Golden retrieverka Luna i niebiesko-szary kot Figaro pod szyldem BananaJama Games">
+<meta name="twitter:image:alt" content="Golden retrieverka Luna i czarno-biały kot Figaro pod szyldem BananaJama Games">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://bananajamagames.com/#studio","name":"BananaJama Games","url":"https://bananajamagames.com/","logo":"https://bananajamagames.com/grafika/ikona-180.png"},{"@type":"WebSite","@id":"https://bananajamagames.com/#strona","url":"https://bananajamagames.com/","name":"BananaJama Games","description":[{"@language":"pl","@value":"Małe studio gier dla całej rodziny. Zagraj w przeglądarce w „Luna & Figaro: Wspaniałe Przygody”: wyścigi 3D psa i kota, także online dla 2 graczy."},{"@language":"de","@value":"Kleines Spielestudio für die ganze Familie. Spiel „Luna & Figaro: Wunderbare Abenteuer“ direkt im Browser: 3D-Rennen mit Hund und Katze, auch online zu zweit."},{"@language":"en","@value":"A small game studio for the whole family. Play “Luna & Figaro: Wonderful Adventures” in your browser: 3D dog and cat races, also online for 2 players."}],"inLanguage":["pl","de","en"],"publisher":{"@id":"https://bananajamagames.com/#studio"}}]}</script>
 <link rel="preload" href="czcionki/baloo2.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styl.css?v=83">
+<link rel="stylesheet" href="styl.css?v=78">
 <link rel="stylesheet" href="kontakt.css?v=73">
 <script src="start.js"></script>
 </head>
@@ -97,19 +97,8 @@
 
 <section id="gry">
   <h2 data-t="gry">Nasze gry</h2>
-  <div class="zwierzaki wjazd">
-    <div class="z3d" id="z3d" role="group" aria-labelledby="z3d-t" aria-describedby="z3d-o">
-      <img src="grafika/zwierzaki-3d.webp" width="1200" height="600" loading="lazy" decoding="async" data-alt="p3d_alt" alt="Luna, kremowa golden retrieverka, i Figaro, niebiesko-szary kot, stoją na zielonej wyspie">
-      <p class="dymek" data-kto="luna" aria-hidden="true"></p><p class="dymek" data-kto="figaro" aria-hidden="true"></p>
-    </div>
-    <div class="z3d-opis">
-      <div><h3 id="z3d-t" data-t="p3d_t">Poznaj Lunę i Figaro w 3D</h3><p id="z3d-o" data-t="p3d_o">Przesuń palcem lub myszką, żeby obrócić wyspę. Dotknij zwierzaka, a pomacha.</p></div>
-      <div class="z3d-guziki"><button type="button" class="guzik luna" data-macha="luna" data-t="p3d_gl">Cześć, Luna!</button><button type="button" class="guzik figaro" data-macha="figaro" data-t="p3d_gf">Cześć, Figaro!</button></div>
-    </div>
-    <p class="tylko-czytnik" role="status" id="z3d-s"></p>
-  </div>
   <article class="gra szyba wjazd">
-    <div class="okladka"><img src="grafika/luna-figaro.webp" width="1600" height="900" data-alt="a_okl" alt="Golden retrieverka Luna i niebiesko-szary kot Figaro na okładce gry"><h3 data-t="tytul">Luna &amp; Figaro: Wspaniałe Przygody</h3></div>
+    <div class="okladka"><img src="grafika/luna-figaro.svg" width="1600" height="900" data-alt="a_okl" alt="Golden retrieverka Luna i czarno-biały kot Figaro na okładce gry"><h3 data-t="tytul">Luna &amp; Figaro: Wspaniałe Przygody</h3></div>
     <div class="opis">
       <div>
       <ul class="odznaki"><li>Godot 4</li><li>WebGL</li><li data-t="cross">Cross-Platform Multiplayer</li></ul>
@@ -304,9 +293,8 @@
   </div>
   <p data-t="prawa">© 2026 BananaJama Games — Mateusz Kloczkowski. Wszelkie prawa zastrzeżone.</p>
 </footer>
-<script src="teksty.js?v=83"></script>
-<script src="strona.js?v=83"></script>
-<script src="galeria.js?v=83"></script>
-<script src="zwierzaki.js?v=83"></script>
+<script src="teksty.js?v=78"></script>
+<script src="strona.js?v=78"></script>
+<script src="galeria.js?v=78"></script>
 </body>
 </html>
