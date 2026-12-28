@@ -1,6 +1,8 @@
 // Tłumaczenia. Polski jest w index.html; tu są niemiecki, angielski i komunikaty formularza w trzech językach.
 const TEKSTY = {
   pl: {
+    p3d_luna: ['Hau, hau! Jestem Luna. Pobiegamy razem?', 'Cześć! Masz może smaczka?', 'Hau! Miło Cię widzieć!'],
+    p3d_figaro: ['Miau! Jestem Figaro. Spróbuj mnie dogonić!', 'Mrrr… Cześć! Drapanie za uszkiem mile widziane.', 'Miau! Kto pierwszy na mecie?'],
     klip_stop: 'Zatrzymaj film',
     klip_graj: 'Odtwórz film',
     p_wstecz: 'Poprzednie zdjęcie',
@@ -14,6 +16,10 @@ const TEKSTY = {
     etapy: ['Pomysł', 'Prototyp', 'Produkcja', 'Testy', 'Premiera'], postep: 'Etap %1 z 5: %2'
   },
   de: {
+    p3d_t: 'Lerne Luna und Figaro in 3D kennen', p3d_o: 'Wische mit dem Finger oder zieh mit der Maus, um die Insel zu drehen. Tippe auf ein Tier, dann winkt es.',
+    p3d_gl: 'Hallo, Luna!', p3d_gf: 'Hallo, Figaro!', p3d_alt: 'Luna, eine cremefarbene Golden-Retriever-Hündin, und Figaro, ein blaugrauer Kater, stehen auf einer grünen Insel',
+    p3d_luna: ['Wuff, wuff! Ich bin Luna. Rennen wir zusammen?', 'Hallo! Hast du ein Leckerli für mich?', 'Wuff! Schön, dich zu sehen!'],
+    p3d_figaro: ['Miau! Ich bin Figaro. Fang mich doch!', 'Schnurr … Hallo! Kraulen hinterm Ohr ist erlaubt.', 'Miau! Wer ist zuerst im Ziel?'],
     klip_stop: 'Film anhalten',
     klip_graj: 'Film abspielen',
     p_wstecz: 'Vorheriges Bild',
@@ -69,7 +75,7 @@ const TEKSTY = {
     pomin: 'Zum Inhalt springen', menu: 'Menü', n_gry: 'Unsere Spiele', n_dev: 'In Arbeit',
     h1: 'Wir machen 3D- und Abenteuerspiele voller Leidenschaft für Web, iOS und Android',
     wstep: 'Wir sind ein kleines Studio mit einem großen Herz für Tiere. Unser erstes Spiel läuft schon im Browser.',
-    b_gry: 'Unsere Spiele ansehen', b_beta: 'Tester werden', gry: 'Unsere Spiele', a_okl: 'Golden Retriever Luna und der schwarz-weiße Kater Figaro auf dem Titelbild',
+    b_gry: 'Unsere Spiele ansehen', b_beta: 'Tester werden', gry: 'Unsere Spiele', a_okl: 'Golden Retriever Luna und der blaugraue Kater Figaro auf dem Titelbild',
     tytul: 'Luna & Figaro: Wunderbare Abenteuer', cross: 'Cross-Platform Multiplayer',
     gra1: 'Golden Retriever Luna und Kater Figaro laufen in 5 Abenteuern um die Wette nach Leckerlis. Unterwegs öffnest du Magische Truhen, verjagst freche Eichhörnchen und richtest den Tieren ihr eigenes Zimmer ein.',
     c1: 'Online-Rennen für 2', c1o: 'Jeder am eigenen Gerät: Handy, Tablet oder Computer. Ein 4-stelliger Raumcode genügt.',
@@ -100,6 +106,10 @@ const TEKSTY = {
     etapy: ['Idee', 'Prototyp', 'Produktion', 'Tests', 'Release'], postep: 'Phase %1 von 5: %2'
   },
   en: {
+    p3d_t: 'Meet Luna and Figaro in 3D', p3d_o: 'Swipe or drag to turn the island. Tap a pet and it will wave.',
+    p3d_gl: 'Hello, Luna!', p3d_gf: 'Hello, Figaro!', p3d_alt: 'Luna, a cream golden retriever, and Figaro, a blue-grey cat, standing on a green island',
+    p3d_luna: ['Woof, woof! I’m Luna. Shall we run together?', 'Hello! Do you have a treat for me?', 'Woof! So good to see you!'],
+    p3d_figaro: ['Meow! I’m Figaro. Try to catch me!', 'Purr… Hello! Ear scratches are welcome.', 'Meow! Who will be first to the finish?'],
     klip_stop: 'Pause video',
     klip_graj: 'Play video',
     p_wstecz: 'Previous picture',
@@ -155,7 +165,7 @@ const TEKSTY = {
     pomin: 'Skip to content', menu: 'Menu', n_gry: 'Our games', n_dev: 'In the works',
     h1: 'We make 3D and adventure games full of passion for Web, iOS and Android',
     wstep: 'We are a small studio with a big heart for animals. Our first game already runs in your browser.',
-    b_gry: 'See our games', b_beta: 'Become a tester', gry: 'Our games', a_okl: 'Luna the golden retriever and Figaro the black-and-white cat on the cover',
+    b_gry: 'See our games', b_beta: 'Become a tester', gry: 'Our games', a_okl: 'Luna the golden retriever and Figaro the blue-grey cat on the cover',
     tytul: 'Luna & Figaro: Wonderful Adventures', cross: 'Cross-Platform Multiplayer',
     gra1: 'Luna the golden retriever and Figaro the cat race for treats across 5 Adventures. Along the way you open Magic Chests, chase off cheeky Squirrels and furnish a room for your pets.',
     c1: 'Online races for 2', c1o: 'Each on your own device: phone, tablet or computer. All you need is a 4-digit room code.',
